@@ -37,7 +37,7 @@ function Snail({avatar,large=false}:{avatar:SnailAvatar;large?:boolean}){
   </View>
   <View style={[st.ant,{left:s*.17,height:s*.34}]}><View style={[st.eye,{width:eyeW,height:eyeH,borderRadius:eyeW/2,backgroundColor:avatar.eyeColor}]}/></View>
   <View style={[st.ant,{left:s*.36,height:s*.31}]}><View style={[st.eye,{width:eyeW,height:eyeH,borderRadius:eyeW/2,backgroundColor:avatar.eyeColor}]}/></View>
- </View>;
+ </Animated.View>;
 }
 function Nav({label,icon,active,onPress}:{label:string;icon:string;active:boolean;onPress:()=>void}){return <Pressable onPress={onPress} style={st.navItem}><Text style={[st.navIcon,active&&{color:BLUE}]}>{icon}</Text><Text style={[st.navLabel,active&&{color:TEXT}]}>{label}</Text></Pressable>}
 
@@ -50,7 +50,6 @@ export default function App(){
  const [expression,setExpression]=useState<AvatarExpression>("freundlich"); const [eyes,setEyes]=useState<AvatarEyes>("klassisch"); const [accessory,setAccessory]=useState<AvatarAccessory>("keins");
  const [call,setCall]=useState<SnailAvatar|null>(null);
  const [contactQuery,setContactQuery]=useState("");
- const [callPreview,setCallPreview]=useState(false);
  useEffect(()=>{loadAvatars().then(x=>setAvatars(x.length?x:[demo]))},[]);
  const list=useMemo(()=>avatars.filter(x=>x.name.trim()&&x.id!=="demo"),[avatars]);
  const filteredContacts=useMemo(()=>list.filter(x=>(x.name+" "+(x.phone||"")).toLowerCase().includes(contactQuery.toLowerCase())),[list,contactQuery]);
