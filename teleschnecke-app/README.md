@@ -26,7 +26,7 @@ Das Backend liegt separat im Repository unter `teleschnecke-api/` und wird als e
 
 Der Editor besitzt jetzt die Anbindung an `POST /api/generate-avatar`. Die App überträgt das ausgewählte Foto sowie Stil, Ausdruck, Augen, Zubehör und Farben an den konfigurierten Server und übernimmt das erzeugte Bild in die Vorschau. Die Funktion arbeitet erst, wenn `EXPO_PUBLIC_TELESCHNECKE_API_URL` beim App-Build gesetzt ist und das Backend mit einem gültigen `OPENAI_API_KEY` bereitsteht. Ohne diese Konfiguration zeigt die App einen erklärenden Hinweis; es wird keine lokale Fake-KI vorgetäuscht.
 
-**Noch nicht live geschaltet:** Das Backend muss auf Vercel deployed und die Server-Variable `OPENAI_API_KEY` eingerichtet werden. Für einen öffentlichen Betrieb fehlen außerdem belastbare Geräteauthentifizierung, Rate-Limits und Kostenlimits. Fotos werden bei Nutzung der KI an den Server und den Bilddienst übertragen; die Datenschutzerklärung muss vor Freigabe entsprechend angepasst werden.
+**Backend live bereitgestellt:** `https://teleschnecke-api.vercel.app` ist als eigenes Vercel-Projekt deployed. Die Bildgenerierung bleibt noch deaktiviert, solange `OPENAI_API_KEY` nicht im Vercel-Projekt hinterlegt ist. Für einen öffentlichen Betrieb fehlen außerdem belastbare Geräteauthentifizierung, Rate-Limits und Kostenlimits. Fotos werden bei Nutzung der KI an den Server und den Bilddienst übertragen; die Datenschutzerklärung muss vor Freigabe entsprechend angepasst werden.
 
 ## Aktuelle UI-Ausbaustufe
 
