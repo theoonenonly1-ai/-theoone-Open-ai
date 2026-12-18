@@ -30,9 +30,15 @@ function dataUrlToBlob(dataUrl: string) {
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return json(res, 405, { error: "Nur POST ist erlaubt." });
 
+  // Fail closed: never expose paid image generation when the owner-only
+  // credential has not been configured. This temporary gate deliberately
+  // keeps the endpoint unavailable until a proper owner sign-in is installed.
   const configuredToken = process.env.TELESCHNECKE_API_TOKEN;
-  if (configuredToken && req.headers["x-teleschnecke-token"] !== configuredToken) {
-    return json(res, 401, { error: "Nicht autorisiert." });
+  if (!configuredToken) {
+    return json(res, 503, { error: "Der private Betreiberzugang ist noch nicht eingerichtet. KI-Generierung bleibt gesperrt." });
+  }
+  if (req.headers["x-teleschnecke-token"] !== configuredToken) {
+    return json(res, 401, { error: "Kein Betreiberzugriff." });
   }
 
   if (!process.env.OPENAI_API_KEY) {
