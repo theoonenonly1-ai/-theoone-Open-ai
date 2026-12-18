@@ -5,6 +5,7 @@ Eigenständige Android-/iPhone-App für persönliche Teleschnecken-Kontakt-Avata
 ## Aktueller V1-Funktionsumfang
 
 - Foto aus der Gerätebibliothek auswählen
+- KI-Avatar-Workflow in der Bearbeitungsoberfläche: Foto und gewählte Stilmerkmale an den konfigurierten Server senden und das zurückgegebene Bild als Avatar-Vorschau übernehmen
 - Live-Vorschau eines individuell gestalteten Schnecken-Avatars mit dezenter Idle-Animation
 - stilabhängige visuelle Details für Pirat, Steampunk, Fantasy und futuristische Varianten
 - fünf Grundstile: Klassisch, Pirat, Steampunk, Futuristisch und Fantasy
@@ -16,7 +17,14 @@ Eigenständige Android-/iPhone-App für persönliche Teleschnecken-Kontakt-Avata
 - Avatare lokal auf dem Gerät speichern, bearbeiten und löschen
 - Vorschau einer Anrufansicht mit dem Kontakt-Avatar
 - ausgehenden Anruf über die native Telefon-/Dialer-Funktion starten
-- keine Konten, Werbung, Analytics oder Foto-Uploads
+- keine Konten, Werbung oder Analytics
+- KI-Foto-Umwandlung benötigt eine separate Serverkonfiguration; dabei wird das ausgewählte Foto an den KI-Server übertragen
+
+## KI-Avatar-Umwandlung
+
+Der Editor besitzt jetzt die Anbindung an `POST /api/generate-avatar`. Die App überträgt das ausgewählte Foto sowie Stil, Ausdruck, Augen, Zubehör und Farben an den konfigurierten Server und übernimmt das erzeugte Bild in die Vorschau. Die Funktion arbeitet erst, wenn `EXPO_PUBLIC_TELESCHNECKE_API_URL` beim App-Build gesetzt ist und das Backend mit einem gültigen `OPENAI_API_KEY` bereitsteht. Ohne diese Konfiguration zeigt die App einen erklärenden Hinweis; es wird keine lokale Fake-KI vorgetäuscht.
+
+**Noch nicht live geschaltet:** Das Backend muss auf Vercel deployed und die Server-Variable `OPENAI_API_KEY` eingerichtet werden. Für einen öffentlichen Betrieb fehlen außerdem belastbare Geräteauthentifizierung, Rate-Limits und Kostenlimits. Fotos werden bei Nutzung der KI an den Server und den Bilddienst übertragen; die Datenschutzerklärung muss vor Freigabe entsprechend angepasst werden.
 
 ## Aktuelle UI-Ausbaustufe
 
@@ -42,7 +50,7 @@ Das Profil `preview` ist in `eas.json` auf eine installierbare APK für interne 
 - Sie fängt eingehende Mobilfunkanrufe noch nicht ab und zeigt dabei nicht automatisch den Teleschnecken-Avatar.
 - Die Anrufansicht innerhalb der App ist eine Vorschau; beim Start eines echten Anrufs wird die native Telefon-App geöffnet.
 - Kontakte werden in V1 manuell in der App angelegt; ein Import aus dem Android-Adressbuch ist noch nicht integriert.
-- Das gewählte Foto wird derzeit als lokales Gesichtsbild im Avatar-Layout angezeigt. Eine echte KI-gestützte Umwandlung des Fotos in eine vollständig gezeichnete Schneckenfigur ist nicht Bestandteil von V1.
+- Die KI-Umwandlung ist im App-Editor angebunden, aber ohne bereitgestellten Server und API-Key noch nicht ausführbar.
 - Es gibt keine automatische Gesichtserkennung oder Face-Scan-Funktion.
 
 Diese Grenzen sind bewusst dokumentiert, damit die App keine Funktionen verspricht, die technisch noch nicht eingebaut sind.
