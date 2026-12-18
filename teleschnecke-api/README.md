@@ -1,14 +1,18 @@
-# Teleschnecke AI Backend
+# Teleschnecke AI Backend – Betreiberzugang
 
-Secure server-side bridge between the Teleschnecke mobile app and the OpenAI image API.
+## Access policy
 
-## Required environment variable
+Teleschnecke's paid image-generation endpoint is **not a public service**. Only the owner/operator may use it during development. Public customer access, self-registration, shared app-wide secrets, and anonymous generation are disabled.
 
-`OPENAI_API_KEY` — stored only in the server/Vercel project.
+The endpoint now fails closed:
+- If `TELESCHNECKE_API_TOKEN` is missing, requests receive HTTP 503 and no image generation is performed.
+- If the supplied operator token does not match, requests receive HTTP 401.
+- `OPENAI_API_KEY` stays server-side only and is never shipped in the app.
 
-Optional:
+## Required server environment variables
 
-`TELESCHNECKE_API_TOKEN` — if set, the API requires the mobile client to send the same token as `x-teleschnecke-token`. Do not ship a long-lived secret in a public app for a commercial release; use proper user/device authentication before opening the AI endpoint publicly.
+- `TELESCHNECKE_API_TOKEN` — temporary private operator gate. Do not embed this token in a publicly distributed mobile app; mobile binaries can be inspected. Replace this temporary gate with owner login and short-lived signed sessions before installing the app on other people's devices.
+- `OPENAI_API_KEY` — OpenAI key stored only in Vercel.
 
 ## Endpoint
 
@@ -29,10 +33,12 @@ JSON body:
 }
 ```
 
-The server sends the photo to OpenAI's image editing endpoint and returns a generated image as a data URL.
+The server sends the selected photo to OpenAI's image editing endpoint and returns a generated image data URL only after successful authorization.
 
-The prompt explicitly asks for an original snail character and avoids named copyrighted characters, logos and trademarked costumes.
+## Commercial rollout
+
+Later customer accounts must be explicitly provisioned by the operator. No public sign-up, anonymous use, or unlimited customer API access. Add per-account quotas, billing/subscription checks, rate limits, audit logs and a kill switch before commercial launch.
 
 ## Privacy
 
-This is a cloud-AI feature. Once enabled in the app, the selected photo is transmitted to the backend and then to OpenAI for generation. Update the app privacy policy/store disclosures before enabling it in a public release.
+This is a cloud-AI feature. When generation is explicitly requested, the selected photo is transmitted to the backend and OpenAI. Update privacy disclosures and retention/deletion handling before public release.
