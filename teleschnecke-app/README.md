@@ -22,6 +22,8 @@ Eigenständige Android-/iPhone-App für persönliche Teleschnecken-Kontakt-Avata
 
 ## KI-Avatar-Umwandlung
 
+Das Backend liegt separat im Repository unter `teleschnecke-api/` und wird als eigenes Vercel-Projekt mit diesem Ordner als Root Directory bereitgestellt. Die App verwendet dafür `EXPO_PUBLIC_TELESCHNECKE_API_URL`.
+
 Der Editor besitzt jetzt die Anbindung an `POST /api/generate-avatar`. Die App überträgt das ausgewählte Foto sowie Stil, Ausdruck, Augen, Zubehör und Farben an den konfigurierten Server und übernimmt das erzeugte Bild in die Vorschau. Die Funktion arbeitet erst, wenn `EXPO_PUBLIC_TELESCHNECKE_API_URL` beim App-Build gesetzt ist und das Backend mit einem gültigen `OPENAI_API_KEY` bereitsteht. Ohne diese Konfiguration zeigt die App einen erklärenden Hinweis; es wird keine lokale Fake-KI vorgetäuscht.
 
 **Noch nicht live geschaltet:** Das Backend muss auf Vercel deployed und die Server-Variable `OPENAI_API_KEY` eingerichtet werden. Für einen öffentlichen Betrieb fehlen außerdem belastbare Geräteauthentifizierung, Rate-Limits und Kostenlimits. Fotos werden bei Nutzung der KI an den Server und den Bilddienst übertragen; die Datenschutzerklärung muss vor Freigabe entsprechend angepasst werden.
@@ -57,7 +59,7 @@ Diese Grenzen sind bewusst dokumentiert, damit die App keine Funktionen verspric
 
 ## Datenschutz
 
-Avatare und Foto-URIs werden lokal auf dem Gerät gespeichert. V1 sendet keine Fotos an einen Server. Die App fordert keine Telefon-Berechtigung zum direkten Wählen an, sondern öffnet nach Nutzeraktion die native Telefonfunktion.
+Avatare und Foto-URIs werden lokal auf dem Gerät gespeichert. Ohne Nutzung der optionalen KI-Umwandlung sendet V1 keine Fotos an einen Server. Bei Nutzung der KI-Funktion wird das ausgewählte Foto an den konfigurierten Server und OpenAI übertragen. Die App fordert keine Telefon-Berechtigung zum direkten Wählen an, sondern öffnet nach Nutzeraktion die native Telefonfunktion.
 
 Vor einer Veröffentlichung müssen die Platzhalter in `privacy.html` und `terms.html` mit den tatsächlichen Betreiberangaben ergänzt und unter einer erreichbaren HTTPS-Adresse veröffentlicht werden.
 

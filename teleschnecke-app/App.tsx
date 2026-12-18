@@ -69,7 +69,7 @@ export default function App(){
     reader.onerror=()=>reject(new Error("Foto konnte nicht gelesen werden."));
     reader.readAsDataURL(blob);
    });
-   const result=await fetch(baseUrl.replace(/\\/$/,"")+"/api/generate-avatar",{
+   const result=await fetch(baseUrl.replace(/\/$/,"")+"/api/generate-avatar",{
     method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({imageDataUrl:dataUrl,style,expression,eyes,accessory,shellColor,bodyColor})
    });
    const payload=await result.json();
@@ -109,7 +109,7 @@ export default function App(){
    <Text style={st.label}>Zubehör</Text><ScrollView horizontal showsHorizontalScrollIndicator={false}>{(Object.keys(ACCESSORY_LABELS) as AvatarAccessory[]).map(x=><Pressable key={x} onPress={()=>setAccessory(x)} style={[st.chip,accessory===x&&st.chipActive]}><Text style={st.chipText}>{ACCESSORY_LABELS[x]}</Text></Pressable>)}</ScrollView>
    <Text style={st.label}>Schneckenhaus</Text><View style={st.swatches}>{SHELLS.map(c=><Pressable key={c} onPress={()=>setShellColor(c)} style={[st.swatch,{backgroundColor:c},shellColor===c&&st.selected]}/>)}</View>
    <Text style={st.label}>Körper</Text><View style={st.swatches}>{BODIES.map(c=><Pressable key={c} onPress={()=>setBodyColor(c)} style={[st.swatch,{backgroundColor:c},bodyColor===c&&st.selected]}/>)}</View>
-   <View style={st.privacyBox}><Text style={st.privacyTitle}>🔒 Foto bleibt lokal</Text><Text style={st.privacyText}>Version 1 lädt dein ausgewähltes Foto nicht auf einen Server hoch.</Text></View>
+   <View style={st.privacyBox}><Text style={st.privacyTitle}>🔒 Foto bleibt lokal</Text><Text style={st.privacyText}>Ohne KI-Funktion bleibt das Foto auf deinem Gerät. Wenn du ausdrücklich die KI-Umwandlung startest, wird das ausgewählte Foto an den Teleschnecke-Server und den Bilddienst übertragen.</Text></View>
    <Pressable style={st.primary} onPress={save}><Text style={st.primaryText}>{editing?"Änderungen speichern":"Teleschnecke speichern"}</Text></Pressable>
    {editing&&<Pressable style={st.danger} onPress={()=>Alert.alert("Löschen","Teleschnecke wirklich löschen?",[{text:"Abbrechen"},{text:"Löschen",style:"destructive",onPress:()=>remove(editing)}])}><Text style={st.dangerText}>Teleschnecke löschen</Text></Pressable>}
   </ScrollView>}
