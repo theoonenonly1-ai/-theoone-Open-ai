@@ -9,13 +9,13 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_TELESCHNECKE_API_URL": "https://teleschnecke-api-theoonenonly1-7975.vercel.app"
+        "EXPO_PUBLIC_TELESCHNECKE_API_URL": "https://teleschnecke-api.vercel.app"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_TELESCHNECKE_API_URL": "https://teleschnecke-api-theoonenonly1-7975.vercel.app"
+        "EXPO_PUBLIC_TELESCHNECKE_API_URL": "https://teleschnecke-api.vercel.app"
       }
     }
   }
