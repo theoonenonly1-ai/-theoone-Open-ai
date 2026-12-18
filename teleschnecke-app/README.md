@@ -5,16 +5,22 @@ Eigenständige Android-/iPhone-App für persönliche Teleschnecken-Kontakt-Avata
 ## Aktueller V1-Funktionsumfang
 
 - Foto aus der Gerätebibliothek auswählen
-- Live-Vorschau eines individuell gestalteten Schnecken-Avatars
+- Live-Vorschau eines individuell gestalteten Schnecken-Avatars mit dezenter Idle-Animation
+- stilabhängige visuelle Details für Pirat, Steampunk, Fantasy und futuristische Varianten
 - fünf Grundstile: Klassisch, Pirat, Steampunk, Futuristisch und Fantasy
 - verschiedene Schneckenhaus- und Körperfarben
 - Gesichtsausdrücke und Augenvarianten
 - Zubehör: Brille, Monokel, Schal und Hut
 - Kontakte manuell mit Name und Telefonnummer verwalten
+- Kontaktliste durchsuchen
 - Avatare lokal auf dem Gerät speichern, bearbeiten und löschen
 - Vorschau einer Anrufansicht mit dem Kontakt-Avatar
 - ausgehenden Anruf über die native Telefon-/Dialer-Funktion starten
 - keine Konten, Werbung, Analytics oder Foto-Uploads
+
+## Aktuelle UI-Ausbaustufe
+
+Die Avatar-Figur besitzt eine dezente Schwebeanimation. Die gewählten Stile erhalten eigene Shell-Akzente und Embleme; die Kontaktliste kann nach Name oder Telefonnummer durchsucht werden. Die Anrufansicht ist als hochwertige In-App-Vorschau gestaltet.
 
 ## Android-Build
 
