@@ -1,43 +1,59 @@
 # Teleschnecke
 
-Eigenständige Android-/iPhone-App für personalisierte Teleschnecken-Kontakt-Avatare.
+Eigenständige Android-/iPhone-App für persönliche Teleschnecken-Kontakt-Avatare.
 
-## V1 – jetzt im Projekt
+## Aktueller V1-Funktionsumfang
 
-- Foto auswählen
-- Live-Vorschau der persönlichen Teleschnecke
-- fünf eigene Grundstile
-- Schneckenhaus- und Körperfarben
-- vier Gesichtsausdrücke
-- vier Augenvarianten
-- fünf Zubehörvarianten
-- Kontakte verwalten
-- lokale Speicherung
-- Anrufansicht
-- ausgehender Anruf über die native Telefonfunktion
-- keine Konten, keine Werbung, kein Foto-Upload
-- keine lizenzierten Fremdcharaktere
-- gespeicherte ältere Avatare werden beim Laden automatisch auf die neuen Felder ergänzt
+- Foto aus der Gerätebibliothek auswählen
+- Live-Vorschau eines individuell gestalteten Schnecken-Avatars
+- fünf Grundstile: Klassisch, Pirat, Steampunk, Futuristisch und Fantasy
+- verschiedene Schneckenhaus- und Körperfarben
+- Gesichtsausdrücke und Augenvarianten
+- Zubehör: Brille, Monokel, Schal und Hut
+- Kontakte manuell mit Name und Telefonnummer verwalten
+- Avatare lokal auf dem Gerät speichern, bearbeiten und löschen
+- Vorschau einer Anrufansicht mit dem Kontakt-Avatar
+- ausgehenden Anruf über die native Telefon-/Dialer-Funktion starten
+- keine Konten, Werbung, Analytics oder Foto-Uploads
 
-Die App ist bewusst als eigener Charakterbaukasten aufgebaut. Die mitgebrachten Fotos dienen in V1 als lokales Gesichtselement; die App kopiert keine benannten oder geschützten Figuren.
+## Android-Build
 
-## Avatar-Engine
+Das Projekt verwendet Expo SDK 57 und EAS Build.
 
-src/avatarGenerator.ts definiert bereits eine klare Provider-Schnittstelle. Damit kann später eine echte generative Foto-zu-Schnecken-Transformation ergänzt werden, ohne die Kontakt-, Speicher- oder Anruflogik neu zu bauen.
+1. Repository klonen und in den App-Ordner wechseln:
+   `cd teleschnecke-app`
+2. Expo/EAS anmelden:
+   `npx eas-cli@latest login`
+3. Test-APK erzeugen:
+   `npx eas-cli@latest build --platform android --profile preview`
+4. Nach Abschluss den APK-Link aus dem EAS-Build-Dashboard auf dem Android-Gerät öffnen und installieren.
 
-V1 verwendet weiterhin ausschließlich den lokalen Fallback. Dadurch werden Fotos nicht an einen KI-Dienst übertragen.
+Das Profil `preview` ist in `eas.json` auf eine installierbare APK für interne Tests ausgelegt. Für den Build wird ein Expo/EAS-Konto benötigt. Die APK ist erst vorhanden, wenn EAS den Build tatsächlich erfolgreich abgeschlossen hat.
 
-## Cloud Build
+## Technische Grenzen von V1 – ausdrücklich
 
-Expo SDK 57 ist dokumentiert. EAS Build kann Android- und iOS-Binaries in der Cloud erzeugen. Das Profil preview ist als Test-APK vorbereitet, production für Store-Builds.
+- Die App ersetzt noch nicht den Android-System-Anrufbildschirm.
+- Sie fängt eingehende Mobilfunkanrufe noch nicht ab und zeigt dabei nicht automatisch den Teleschnecken-Avatar.
+- Die Anrufansicht innerhalb der App ist eine Vorschau; beim Start eines echten Anrufs wird die native Telefon-App geöffnet.
+- Kontakte werden in V1 manuell in der App angelegt; ein Import aus dem Android-Adressbuch ist noch nicht integriert.
+- Das gewählte Foto wird derzeit als lokales Gesichtsbild im Avatar-Layout angezeigt. Eine echte KI-gestützte Umwandlung des Fotos in eine vollständig gezeichnete Schneckenfigur ist nicht Bestandteil von V1.
+- Es gibt keine automatische Gesichtserkennung oder Face-Scan-Funktion.
 
-## Vor Store-Release
+Diese Grenzen sind bewusst dokumentiert, damit die App keine Funktionen verspricht, die technisch noch nicht eingebaut sind.
 
-- finales eigenes App-Icon einsetzen
-- echte Datenschutz-/Impressums-URL hinterlegen
-- Apple- und Google-Entwicklerkonto verbinden
-- production Builds erzeugen
-- reale Geräte testen
-- Store-Metadaten übernehmen
-- TestFlight und Google-Play-Testspur durchführen
-- finale rechtliche Angaben des Betreibers einsetzen
+## Datenschutz
+
+Avatare und Foto-URIs werden lokal auf dem Gerät gespeichert. V1 sendet keine Fotos an einen Server. Die App fordert keine Telefon-Berechtigung zum direkten Wählen an, sondern öffnet nach Nutzeraktion die native Telefonfunktion.
+
+Vor einer Veröffentlichung müssen die Platzhalter in `privacy.html` und `terms.html` mit den tatsächlichen Betreiberangaben ergänzt und unter einer erreichbaren HTTPS-Adresse veröffentlicht werden.
+
+## Projektstruktur
+
+- `App.tsx` – aktive App-Oberfläche und lokale Avatar-Erstellung
+- `src/types.ts` – Avatar-Datenmodell und Auswahloptionen
+- `src/storage.ts` – lokale Speicherung mit AsyncStorage
+- `app.json` – Expo-/Android-/iOS-Konfiguration
+- `eas.json` – Cloud-Build-Profile
+- `BUILD-AND-STORE.md` – Build- und Release-Anleitung
+
+`AppAI.tsx` bleibt als Kompatibilitäts-Export erhalten und verweist auf die stabile lokale App. Die aktive Expo-Einstiegsdatei `index.ts` lädt direkt `App.tsx`.
